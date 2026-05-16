@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIN WASH – Motor Bersih, Kinclong, dan Terawat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* ===== DESIGN TOKENS ===== */
+  :root {
+    --black: #050608;
+    --deep: #0a0c12;
+    --navy: #0d1628;
+    --blue: #0f3460;
+    --blue-mid: #1a4a8a;
+    --neon: #00d4ff;
+    --neon-dim: rgba(0,212,255,0.15);
+    --neon-glow: 0 0 20px rgba(0,212,255,0.6), 0 0 60px rgba(0,212,255,0.2);
+    --white: #f0f4ff;
+    --white-dim: rgba(240,244,255,0.65);
+    --white-faint: rgba(240,244,255,0.08);
+    --border: rgba(0,212,255,0.18);
+    --card-bg: rgba(13,22,40,0.85);
+    --transition: cubic-bezier(0.22,1,0.36,1);
+
+    /* === EASY TO CHANGE === */
+    --wa-number: 6285648501782;   /* Ganti nomor WhatsApp di sini */
+    --instagram: https://instagram.com/vinwash;
+    --tiktok: https://tiktok.com/@vinwash;
+    --facebook: https://facebook.com/vinwash;
+    --address: Jl. Kedung Klinter 5 No 22;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ===== NOISE OVERLAY ===== */
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:9999;
+    opacity:.4;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--neon); border-radius: 3px; }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 6%;
+    transition: all .4s var(--transition);
+    backdrop-filter: blur(0px);
+  }
+  nav.scrolled {
+    background: rgba(5,6,8,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 6%;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--neon); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--white-dim);
+    font-size: .88rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color .3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content:'';
+    position:absolute;
+    bottom:-4px; left:0; right:0;
+    height:1px;
+    background: var(--neon);
+    transform: scaleX(0);
+    transition: transform .3s var(--transition);
+    transform-origin: left;
+  }
+  .nav-links a:hover { color: var(--neon); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--neon);
+    color: var(--black) !important;
+    padding: 8px 22px;
+    border-radius: 2px;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px !important;
+    transition: box-shadow .3s, transform .2s !important;
+  }
+  .nav-cta:hover { box-shadow: var(--neon-glow); transform: translateY(-2px); }
+  .nav-cta::after { display: none !important; }
+
+  /* ===== HAMBURGER ===== */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: var(--neon);
+    border-radius: 2px;
+    transition: all .3s;
+    display: block;
+  }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* ===== MOBILE MENU ===== */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(5,6,8,0.97);
+    backdrop-filter: blur(20px);
+    z-index: 999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    text-decoration: none;
+    color: var(--white);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 6px;
+    transition: color .3s;
+  }
+  .mobile-menu a:hover { color: var(--neon); }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(5,6,8,0.97) 0%, rgba(10,12,18,0.88) 50%, rgba(13,22,40,0.92) 100%),
+      url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&auto=format') center/cover no-repeat;
+    z-index: 0;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 1;
+  }
+  .hero-orb {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    z-index: 1;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  @keyframes orbFloat {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(-30px, 40px) scale(1.05); }
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 6%;
+    max-width: 800px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--neon-dim);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: .78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--neon);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp .8s var(--transition) .2s forwards;
+  }
+  .hero-badge::before {
+    content:'';
+    width: 6px; height: 6px;
+    background: var(--neon);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.8)} }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: .95;
+    letter-spacing: 4px;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp .9s var(--transition) .4s forwards;
+  }
+  .hero-title span { color: var(--neon); display: block; }
+  .hero-tagline {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--white-dim);
+    margin: 24px 0 40px;
+    font-weight: 300;
+    max-width: 500px;
+    opacity: 0;
+    animation: fadeUp .9s var(--transition) .6s forwards;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp .9s var(--transition) .8s forwards;
+  }
+  .btn-primary {
+    background: var(--neon);
+    color: var(--black);
+    padding: 14px 32px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all .3s var(--transition);
+    border: 2px solid var(--neon);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { box-shadow: var(--neon-glow); transform: translateY(-3px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 32px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: .9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    border: 2px solid rgba(240,244,255,0.25);
+    transition: all .3s var(--transition);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--neon); color: var(--neon); transform: translateY(-3px); }
+  .hero-stats {
+    position: absolute;
+    bottom: 60px; left: 6%;
+    display: flex;
+    gap: 48px;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp .9s var(--transition) 1s forwards;
+  }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--neon);
+  }
+  .stat-label { font-size: .75rem; color: var(--white-dim); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+  .hero-scroll {
+    position: absolute;
+    bottom: 60px; right: 6%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp .9s var(--transition) 1.2s forwards;
+  }
+  .hero-scroll span { font-size: .7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--white-dim); writing-mode: vertical-lr; }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--neon), transparent);
+    animation: scrollAnim 2s ease-in-out infinite;
+  }
+  @keyframes scrollAnim { 0%,100%{transform:scaleY(1);opacity:1} 50%{transform:scaleY(.5);opacity:.5} }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(40px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  /* ===== SECTION BASE ===== */
+  section { padding: 100px 6%; }
+  .section-label {
+    font-size: .72rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--neon);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content:'';
+    width: 32px; height: 1px;
+    background: var(--neon);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    letter-spacing: 2px;
+    line-height: 1.05;
+    color: var(--white);
+  }
+  .section-title em {
+    font-style: normal;
+    color: var(--neon);
+  }
+
+  /* ===== ABOUT ===== */
+  #about { background: var(--deep); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+  .about-text p {
+    color: var(--white-dim);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-top: 24px;
+  }
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--white-faint);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all .3s var(--transition);
+  }
+  .feature-item:hover {
+    background: rgba(0,212,255,0.08);
+    border-color: rgba(0,212,255,0.4);
+    transform: translateX(4px);
+  }
+  .feature-icon { color: var(--neon); font-size: 1rem; width: 20px; }
+  .feature-text { font-size: .88rem; font-weight: 500; color: var(--white); }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-wrap {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background: var(--navy);
+  }
+  .about-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .6s var(--transition);
+  }
+  .about-img-wrap:hover img { transform: scale(1.04); }
+  .about-badge {
+    position: absolute;
+    bottom: -20px; left: -20px;
+    background: var(--neon);
+    color: var(--black);
+    padding: 20px 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    z-index: 2;
+    border-radius: 2px;
+    box-shadow: 0 10px 40px rgba(0,212,255,0.4);
+  }
+  .about-badge .num { font-size: 2.8rem; line-height: 1; }
+  .about-badge .txt { font-size: .7rem; line-height: 1.3; }
+
+  /* ===== SERVICES ===== */
+  #services {
+    background: var(--black);
+    position: relative;
+  }
+  #services::before {
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0; height:1px;
+    background: linear-gradient(90deg, transparent, var(--neon), transparent);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .service-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    transition: all .4s var(--transition);
+    backdrop-filter: blur(10px);
+  }
+  .service-card::before {
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, var(--neon), var(--blue-mid));
+    transform: scaleX(0);
+    transition: transform .4s var(--transition);
+    transform-origin: left;
+  }
+  .service-card:hover { transform: translateY(-8px); border-color: rgba(0,212,255,0.4); box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,212,255,0.08); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .card-header {
+    padding: 32px 32px 24px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .card-badge {
+    position: absolute;
+    top: 24px; right: 24px;
+    background: var(--neon-dim);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 4px 14px;
+    font-size: .7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--neon);
+  }
+  .card-icon {
+    width: 52px; height: 52px;
+    border-radius: 4px;
+    background: var(--neon-dim);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: var(--neon);
+    margin-bottom: 20px;
+  }
+  .card-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .card-price {
+    margin-top: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--neon);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .card-price span { font-size: 1rem; color: var(--white-dim); font-family: 'DM Sans', sans-serif; font-weight: 300; letter-spacing: 0; }
+  .card-body { padding: 28px 32px 32px; }
+  .card-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .card-features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: .9rem;
+    color: var(--white-dim);
+  }
+  .card-features li i { color: var(--neon); font-size: .85rem; width: 16px; }
+  .btn-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .88rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: all .3s var(--transition);
+  }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37,211,102,0.35); }
+
+  /* PREMIUM CARD */
+  .service-card.premium {
+    border-color: rgba(0,212,255,0.3);
+    background: linear-gradient(145deg, rgba(13,22,40,0.95), rgba(15,52,96,0.4));
+  }
+  .service-card.premium .card-header {
+    background: linear-gradient(135deg, rgba(0,212,255,0.08), transparent);
+  }
+
+  /* ===== HOW TO ORDER ===== */
+  #howto { background: var(--deep); }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 64px;
+    position: relative;
+  }
+  .steps-grid::before {
+    content:'';
+    position: absolute;
+    top: 40px; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), var(--neon), var(--border), transparent);
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 12px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all .6s var(--transition);
+  }
+  .step.visible { opacity: 1; transform: translateY(0); }
+  .step-num {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--navy);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: var(--neon);
+    position: relative;
+    z-index: 1;
+    margin-bottom: 24px;
+    transition: all .3s;
+  }
+  .step:hover .step-num {
+    background: var(--neon-dim);
+    border-color: var(--neon);
+    box-shadow: var(--neon-glow);
+    transform: scale(1.1);
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .88rem;
+    color: var(--white);
+    letter-spacing: .5px;
+    margin-bottom: 8px;
+  }
+  .step-desc { font-size: .78rem; color: var(--white-dim); line-height: 1.6; }
+
+  /* ===== TESTIMONIALS ===== */
+  #testimonials {
+    background: var(--black);
+    position: relative;
+  }
+  #testimonials::after {
+    content:'';
+    position:absolute;
+    bottom:0; left:0; right:0; height:1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .testi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px;
+    position: relative;
+    backdrop-filter: blur(10px);
+    transition: all .3s var(--transition);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .testi-card.visible { opacity: 1; transform: translateY(0); }
+  .testi-card:hover { border-color: rgba(0,212,255,0.35); transform: translateY(-4px); }
+  .testi-quote {
+    position: absolute;
+    top: 20px; right: 24px;
+    font-size: 3rem;
+    color: var(--neon);
+    opacity: .15;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .testi-stars { color: #ffd700; font-size: .85rem; letter-spacing: 2px; margin-bottom: 16px; }
+  .testi-text {
+    font-size: .95rem;
+    color: var(--white-dim);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--neon), var(--blue));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--black);
+  }
+  .testi-name { font-weight: 600; font-size: .9rem; color: var(--white); }
+  .testi-tag { font-size: .75rem; color: var(--neon); }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    background: linear-gradient(135deg, var(--deep) 0%, var(--navy) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content:'';
+    position:absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    bottom: -200px; right: -100px;
+    pointer-events: none;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+    position: relative;
+    z-index: 1;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    background: var(--white-faint);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all .3s var(--transition);
+  }
+  .contact-item:hover {
+    background: rgba(0,212,255,0.08);
+    border-color: rgba(0,212,255,0.4);
+    transform: translateX(6px);
+  }
+  .contact-item-icon {
+    width: 44px; height: 44px;
+    border-radius: 4px;
+    background: var(--neon-dim);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--neon);
+    flex-shrink: 0;
+  }
+  .contact-item-label { font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--neon); margin-bottom: 4px; }
+  .contact-item-value { font-weight: 500; font-size: .95rem; }
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .social-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    background: var(--white-faint);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--white);
+    font-size: .88rem;
+    font-weight: 500;
+    transition: all .3s var(--transition);
+  }
+  .social-card:hover { transform: translateY(-3px); border-color: rgba(0,212,255,0.4); }
+  .social-icon { font-size: 1.4rem; }
+  .social-card.ig .social-icon { color: #e1306c; }
+  .social-card.tk .social-icon { color: #69c9d0; }
+  .social-card.fb .social-icon { color: #1877f2; }
+  .social-card.wa .social-icon { color: #25d366; }
+  .map-wrap {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    aspect-ratio: 4/3;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white-dim);
+    font-size: .85rem;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+  }
+  .map-icon { font-size: 2.5rem; color: var(--neon); margin-bottom: 12px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 60px 6% 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .footer-brand .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .footer-brand .logo span { color: var(--neon); }
+  .footer-brand p { font-size: .9rem; color: var(--white-dim); line-height: 1.7; max-width: 300px; }
+  .footer-links h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--neon);
+    margin-bottom: 20px;
+  }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    text-decoration: none;
+    color: var(--white-dim);
+    font-size: .88rem;
+    transition: color .3s;
+  }
+  .footer-links a:hover { color: var(--neon); }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-copy { font-size: .8rem; color: var(--white-dim); }
+  .footer-copy span { color: var(--neon); }
+  .jam-ops {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .8rem;
+    color: var(--white-dim);
+  }
+  .jam-ops i { color: var(--neon); }
+
+  /* ===== FLOATING WA ===== */
+  .float-wa {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .float-wa-btn {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #25d366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: white;
+    text-decoration: none;
+    box-shadow: 0 6px 30px rgba(37,211,102,0.5);
+    transition: all .3s var(--transition);
+    animation: waBounce 3s ease-in-out infinite;
+  }
+  .float-wa-btn:hover { transform: scale(1.1); box-shadow: 0 10px 40px rgba(37,211,102,0.7); }
+  @keyframes waBounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .float-wa-label {
+    background: var(--black);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: .76rem;
+    color: var(--white-dim);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .float-wa-dot {
+    position: absolute;
+    top: 2px; right: 2px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--neon);
+    border: 2px solid var(--black);
+    animation: pulse 2s infinite;
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s var(--transition), transform .7s var(--transition); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-visual { display: none; }
+    .steps-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .steps-grid::before { display: none; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 24px; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 72px 5%; }
+    .about-features { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .hero-stats { display: none; }
+    .hero-scroll { display: none; }
+    .social-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">VIN <span>WASH</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#services">Layanan</a></li>
+    <li><a href="#howto">Cara Pesan</a></li>
+    <li><a href="#testimonials">Testimoni</a></li>
+    <li><a href="#contact" class="nav-cta">Hubungi Kami</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">Tentang</a>
+  <a href="#services" onclick="toggleMenu()">Layanan</a>
+  <a href="#howto" onclick="toggleMenu()">Cara Pesan</a>
+  <a href="#testimonials" onclick="toggleMenu()">Testimoni</a>
+  <a href="#contact" onclick="toggleMenu()">Kontak</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fa-solid fa-circle-check" style="font-size:.6rem"></i> Profesional & Terpercaya</div>
+    <h1 class="hero-title">VIN <span>WASH</span></h1>
+    <p class="hero-tagline">Motor Bersih, Kinclong, dan Terawat Setiap Hari</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary"><i class="fa-solid fa-spray-can-sparkles"></i> Lihat Layanan</a>
+      <a href="https://wa.me/6285648501782?text=Halo%20VIN%20WASH%2C%20saya%20ingin%20pesan%20layanan%20cuci%20motor" class="btn-outline" target="_blank"><i class="fa-brands fa-whatsapp"></i> Pesan Sekarang</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Pelanggan Puas</span></div>
+    <div class="stat"><span class="stat-num">2</span><span class="stat-label">Jenis Layanan</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Hasil Bersih</span></div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="section-label reveal">Siapa Kami</div>
+  <h2 class="section-title reveal reveal-delay-1">Tentang <em>VIN WASH</em></h2>
+  <div class="about-grid">
+    <div class="about-text reveal reveal-delay-2">
+      <p>VIN WASH adalah usaha cuci motor profesional yang memberikan pelayanan terbaik dengan hasil bersih maksimal dan perawatan berkualitas. Kami menggunakan metode snow wash modern agar motor tetap bersih, kinclong, dan nyaman digunakan setiap hari.</p>
+      <div class="about-features">
+        <div class="feature-item"><i class="fa-solid fa-bolt feature-icon"></i><span class="feature-text">Pelayanan Cepat</span></div>
+        <div class="feature-item"><i class="fa-solid fa-star feature-icon"></i><span class="feature-text">Hasil Bersih Maksimal</span></div>
+        <div class="feature-item"><i class="fa-solid fa-tag feature-icon"></i><span class="feature-text">Harga Terjangkau</span></div>
+        <div class="feature-item"><i class="fa-solid fa-shield-halved feature-icon"></i><span class="feature-text">Perawatan Body Motor</span></div>
+        <div class="feature-item"><i class="fa-solid fa-couch feature-icon"></i><span class="feature-text">Tempat Nyaman</span></div>
+        <div class="feature-item"><i class="fa-solid fa-user-tie feature-icon"></i><span class="feature-text">Pengerjaan Profesional</span></div>
+      </div>
+    </div>
+    <div class="about-visual reveal reveal-delay-3">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=600&auto=format" alt="Cuci Motor VIN WASH" loading="lazy">
+      </div>
+      <div class="about-badge">
+        <div class="num">VIN</div>
+        <div class="txt">WASH<br>PRO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="section-label reveal">Menu Pilihan</div>
+  <h2 class="section-title reveal reveal-delay-1">Paket <em>Layanan</em></h2>
+  <div class="services-grid">
+
+    <!-- CUCI BIASA SALJU -->
+    <div class="service-card reveal reveal-delay-1">
+      <div class="card-header">
+        <div class="card-badge">Populer</div>
+        <div class="card-icon"><i class="fa-solid fa-snowflake"></i></div>
+        <div class="card-name">Cuci Biasa Salju</div>
+        <div class="card-price">Rp15.000 <span>/ motor</span></div>
+      </div>
+      <div class="card-body">
+        <ul class="card-features">
+          <li><i class="fa-solid fa-circle-check"></i> Snow wash busa salju</li>
+          <li><i class="fa-solid fa-circle-check"></i> Cuci body motor menyeluruh</li>
+          <li><i class="fa-solid fa-circle-check"></i> Bilas bersih sempurna</li>
+          <li><i class="fa-solid fa-circle-check"></i> Lap finishing halus</li>
+        </ul>
+        <a href="https://wa.me/6285648501782?text=Halo%20VIN%20WASH%2C%20saya%20ingin%20pesan%20layanan%20Cuci%20Biasa%20Salju." class="btn-wa" target="_blank">
+          <i class="fa-brands fa-whatsapp" style="font-size:1.2rem"></i>
+          Pesan via WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- CUCI PREMIUM -->
+    <div class="service-card premium reveal reveal-delay-2">
+      <div class="card-header">
+        <div class="card-badge">Premium</div>
+        <div class="card-icon"><i class="fa-solid fa-gem"></i></div>
+        <div class="card-name">Cuci Premium</div>
+        <div class="card-price">Rp25.000 <span>/ motor</span></div>
+      </div>
+      <div class="card-body">
+        <ul class="card-features">
+          <li><i class="fa-solid fa-circle-check"></i> Snow wash premium formula</li>
+          <li><i class="fa-solid fa-circle-check"></i> Perawatan body motor detail</li>
+          <li><i class="fa-solid fa-circle-check"></i> Pengkilap body motor</li>
+          <li><i class="fa-solid fa-circle-check"></i> Finishing detail presisi</li>
+        </ul>
+        <a href="https://wa.me/6285648501782?text=Halo%20VIN%20WASH%2C%20saya%20ingin%20pesan%20layanan%20Cuci%20Premium." class="btn-wa" target="_blank">
+          <i class="fa-brands fa-whatsapp" style="font-size:1.2rem"></i>
+          Pesan via WhatsApp
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== HOW TO ORDER ===== -->
+<section id="howto">
+  <div class="section-label reveal">Mudah & Cepat</div>
+  <h2 class="section-title reveal reveal-delay-1">Cara <em>Pemesanan</em></h2>
+  <div class="steps-grid">
+    <div class="step reveal">
+      <div class="step-num"><i class="fa-solid fa-hand-pointer"></i></div>
+      <div class="step-title">Pilih Layanan</div>
+      <div class="step-desc">Pilih paket cuci yang sesuai kebutuhan motor Anda</div>
+    </div>
+    <div class="step reveal reveal-delay-1">
+      <div class="step-num"><i class="fa-brands fa-whatsapp"></i></div>
+      <div class="step-title">Klik Pesan WA</div>
+      <div class="step-desc">Tekan tombol Pesan via WhatsApp untuk menghubungi kami</div>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-num"><i class="fa-solid fa-location-dot"></i></div>
+      <div class="step-title">Kirim Lokasi</div>
+      <div class="step-desc">Kirim lokasi atau datang langsung ke tempat kami</div>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-num"><i class="fa-solid fa-gear"></i></div>
+      <div class="step-title">Motor Dicuci</div>
+      <div class="step-desc">Tim profesional VIN WASH mengerjakan dengan teliti</div>
+    </div>
+    <div class="step reveal" style="transition-delay:.4s">
+      <div class="step-num"><i class="fa-solid fa-motorcycle"></i></div>
+      <div class="step-title">Motor Kinclong</div>
+      <div class="step-desc">Motor Anda kembali bersih, kinclong, dan siap dikendarai</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="section-label reveal">Kata Mereka</div>
+  <h2 class="section-title reveal reveal-delay-1">Testimoni <em>Pelanggan</em></h2>
+  <div class="testi-grid">
+
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-quote">&ldquo;</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Pelayanannya cepat dan hasilnya bersih banget. Motor saya yang udah kotor banget jadi kinclong lagi. Puas banget sama VIN WASH!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">FH</div>
+        <div><div class="testi-name">Fatahillah Habibi</div><div class="testi-tag"></div></div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-quote">&ldquo;</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Motor jadi kinclong seperti baru setelah cuci premium. Hasil kerjanya rapi dan detail banget. Sangat recommended!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">AY</div>
+        <div><div class="testi-name">Arya Yafi</div><div class="testi-tag"></div></div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal reveal-delay-3">
+      <div class="testi-quote">&ldquo;</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Recommended buat cuci motor langganan! Harganya terjangkau, tempatnya bersih dan nyaman, plus hasilnya memuaskan banget.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">RA</div>
+        <div><div class="testi-name">Reyga Alamsyah</div><div class="testi-tag"></div></div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal" style="transition-delay:.4s">
+      <div class="testi-quote">&ldquo;</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Snow wash-nya beda dari cuci motor biasa. Busa saljunya bikin motor bersih sampai sela-sela kecil. VIN WASH terbaik!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">VA</div>
+        <div><div class="testi-name">Virdhan Afianto</div><div class="testi-tag"></div></div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal" style="transition-delay:.5s">
+      <div class="testi-quote">&ldquo;</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Udah langganan 3 bulan di sini. Konsistensi kualitasnya terjaga. Setiap cuci pasti hasilnya memuaskan dan timnya ramah.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">FS</div>
+        <div><div class="testi-name">Fajar Santoso</div><div class="testi-tag"></div></div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal" style="transition-delay:.6s">
+      <div class="testi-quote">&ldquo;</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Prosesnya cepat, tidak perlu antri lama. Langsung kinclong. Harga segini kualitas premium, worth it banget!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">NW</div>
+        <div><div class="testi-name">Nadia Wulandari</div><div class="testi-tag"></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="section-label reveal">Hubungi Kami</div>
+  <h2 class="section-title reveal reveal-delay-1">Kontak & <em>Sosial Media</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info reveal reveal-delay-2">
+      <!-- GANTI NOMOR/LINK SOSMED DI BAWAH INI -->
+      <a href="https://wa.me/6285648501782" class="contact-item" target="_blank">
+        <div class="contact-item-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <div><div class="contact-item-label">WhatsApp</div><div class="contact-item-value">0856-4850-1782</div></div>
+      </a>
+      <a href="https://instagram.com/vinwash" class="contact-item" target="_blank">
+        <div class="contact-item-icon" style="color:#e1306c"><i class="fa-brands fa-instagram"></i></div>
+        <div><div class="contact-item-label">Instagram</div><div class="contact-item-value">@vinwash</div></div>
+      </a>
+      <a href="https://tiktok.com/@vinwash" class="contact-item" target="_blank">
+        <div class="contact-item-icon" style="color:#69c9d0"><i class="fa-brands fa-tiktok"></i></div>
+        <div><div class="contact-item-label">TikTok</div><div class="contact-item-value">@vinwash</div></div>
+      </a>
+      <a href="https://facebook.com/vinwash" class="contact-item" target="_blank">
+        <div class="contact-item-icon" style="color:#1877f2"><i class="fa-brands fa-facebook"></i></div>
+        <div><div class="contact-item-label">Facebook</div><div class="contact-item-value">VIN WASH Official</div></div>
+      </a>
+      <div class="contact-item" style="cursor:default">
+        <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div><div class="contact-item-label">Alamat</div><div class="contact-item-value">Jl. Kedung Klinter 5 No 22, Surabaya</div></div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-3">
+      <div class="map-wrap">
+        <div>
+          <div class="map-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+          <p style="margin-bottom:8px;font-weight:600;color:var(--white)">VIN WASH</p>
+          <p>Jl. Kedung Klinter 5 No 22<br>Surabaya, Jawa Timur</p>
+          <a href="https://maps.app.goo.gl/ww3Fez2C9wnHzHPk9" target="_blank" class="btn-primary" style="margin-top:20px;display:inline-flex;font-size:.78rem;padding:10px 20px"><i class="fa-solid fa-map"></i> Buka di Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">VIN <span>WASH</span></div>
+      <p>Usaha cuci motor profesional yang berkomitmen memberikan hasil terbaik dengan pelayanan ramah, cepat, dan harga terjangkau.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navigasi</h4>
+      <ul>
+        <li><a href="#about">Tentang Kami</a></li>
+        <li><a href="#services">Layanan</a></li>
+        <li><a href="#howto">Cara Pesan</a></li>
+        <li><a href="#testimonials">Testimoni</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Jam Operasional</h4>
+      <ul>
+        <li><a href="#" style="color:var(--neon);pointer-events:none">Senin – Jumat</a></li>
+        <li><a href="#" style="pointer-events:none">08.00 – 17.00 WIB</a></li>
+        <li><a href="#" style="color:var(--neon);pointer-events:none;margin-top:8px">Sabtu – Minggu</a></li>
+        <li><a href="#" style="pointer-events:none">07.00 – 16.00 WIB</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">&copy; 2025 <span>VIN WASH</span>. All Rights Reserved.</p>
+    <div class="jam-ops"><i class="fa-solid fa-clock"></i> Buka Setiap Hari</div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING WA ===== -->
+<div class="float-wa">
+  <div class="float-wa-label">Pesan Sekarang!</div>
+  <a href="https://wa.me/6285648501782?text=Halo%20VIN%20WASH%2C%20saya%20ingin%20pesan%20layanan%20cuci%20motor" class="float-wa-btn" target="_blank" rel="noopener">
+    <i class="fa-brands fa-whatsapp"></i>
+    <div class="float-wa-dot"></div>
+  </a>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+  // NAVBAR SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // HAMBURGER MENU
+  function toggleMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  }
+
+  // SCROLL REVEAL
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .step, .testi-card').forEach(el => {
+    revealObserver.observe(el);
+  });
+
+  // ACTIVE NAV
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      if (window.scrollY >= section.offsetTop - 120) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === `#${current}` ? 'var(--neon)' : '';
+    });
+  });
+</script>
+</body>
+</html>
